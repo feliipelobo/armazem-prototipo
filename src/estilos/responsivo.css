@@ -23,10 +23,8 @@
 @media (max-width: 640px) {
   h1 { font-size: 25px }
   #barra { gap: 8px }
-
-  .unidade span, .quem summary span, .global kbd { display: none }
-  .global { flex: 1 1 auto }
-  .unidade { flex: 0 1 140px }
+  .unidade span, .quem summary span { display: none }
+  .unidade { flex: 1 }
   .unidade select { min-width: 0 }
   .bloco, .navios .cnavio { padding: 16px }
   .acoes, .acoes .bt { width: 100% }

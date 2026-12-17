@@ -3,7 +3,6 @@ export const FLUXO = [
   ["navios", "Navios e descarga"], ["entrada", "Entrada no armazém"], ["estoque", "Estoque"],
   ["producao", "Produção"], ["carregamento", "Carregamento"], ["expedicao", "Expedição"]
 ];
-export const VERSAO = "v0.9.0";
 export const RELATORIOS = [["relatorios/mapa", "Expedição por cidade"], ["relatorios/clientes", "Toneladas por cliente"]];
 export const PERFIS = [
   { id: "adm", nome: "Administrador", texto: "Visão completa da operação", inicio: "painel" },

@@ -46,4 +46,3 @@ input:hover, select:hover { border-color: #8DA3C1 }
 .placa { font-weight: 500; letter-spacing: .03em; white-space: nowrap }
 
 .ico { width: 18px; height: 18px; flex: none }
-kbd { font: 500 11.5px/1 Ubuntu, system-ui, sans-serif; color: var(--suave); border: 1px solid var(--linha); border-bottom-width: 2px; border-radius: 4px; padding: 3px 5px; background: #fff }
