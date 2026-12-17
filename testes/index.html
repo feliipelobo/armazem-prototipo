@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Testes em execução</title>
+<style>
+  body { font: 16px/1.5 system-ui, sans-serif; margin: 32px auto; max-width: 900px; padding: 0 16px; color: #16263D }
+  li { padding: 4px 0 } .ok { color: #45600C } .falha { color: #8A2A2A; font-weight: 700 }
+  #quadro { height: 0; overflow: hidden }
+</style>
+</head>
+<body>
+<h1 id="total">Executando os testes</h1>
+<p>Os testes usam uma base temporária e apagam o que foi lançado na demonstração deste navegador.</p>
+<ol id="lista"></ol>
+<div id="quadro" aria-hidden="true"></div>
+<script type="module">
+  import "./regras.test.js";
+  import "./interface.test.js";
+  import { executar } from "./executor.js";
+  executar();
+</script>
+</body>
+</html>

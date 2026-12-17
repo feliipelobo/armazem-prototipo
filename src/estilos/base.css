@@ -1,0 +1,47 @@
+/* Cores e fonte da marca: azul #2D5286, verde #A4CB3A, Ubuntu */
+:root {
+  color-scheme: light;
+  --noite: #182C48; --azul: #2D5286; --azul2: #25446F; --verde: #A4CB3A;
+  --fundo: #F3F5F9; --tinta: #16263D; --suave: #56677F; --linha: #DBE2EC; --claro: #F3F6FB; --raio: 10px;
+}
+* { box-sizing: border-box; min-width: 0 }
+[hidden] { display: none !important }
+body { margin: 0; background: var(--fundo); color: var(--tinta); font: 15px/1.5 Ubuntu, system-ui, "Segoe UI", sans-serif }
+h1, h2, h3, p, dl, dd, ul { margin: 0 }
+ul { padding: 0; list-style: none }
+h1 { font-size: 28px; line-height: 1.15; letter-spacing: -.01em; text-wrap: balance }
+h2 { font-size: 17px; line-height: 1.3 }
+h3 { font-size: 15px }
+a { color: var(--azul) }
+button, input, select { font: inherit; color: inherit }
+:focus-visible { outline: 3px solid var(--verde); outline-offset: 2px }
+main:focus { outline: 0 }
+small { font-size: .87em; font-weight: 400; color: var(--suave) }
+.nota { color: var(--suave); font-size: 14px }
+
+/* controles */
+.bt { display: inline-flex; align-items: center; justify-content: center; min-height: 40px; padding: 8px 18px; border-radius: 99px; border: 1px solid transparent; font-weight: 500; cursor: pointer; text-decoration: none; white-space: nowrap; background: none }
+.bt.forte { background: var(--verde); color: var(--noite) }
+.bt.forte:hover { background: #B4D84F }
+.bt.medio { background: var(--azul); color: #fff }
+.bt.medio:hover { background: var(--azul2) }
+.bt.leve { border-color: #C6D1E0; color: var(--azul); background: #fff }
+.bt.leve:hover { background: #EEF3FA }
+.bt.mini { min-height: 32px; padding: 3px 13px; font-size: 14px }
+input, select { height: 42px; width: 100%; border: 1px solid #C6D1E0; border-radius: 8px; background: #fff; padding: 0 12px }
+input[type=color] { padding: 4px }
+input:hover, select:hover { border-color: #8DA3C1 }
+.flts { display: flex; gap: 12px; flex-wrap: wrap; align-items: flex-end }
+.flt span { display: block; font-size: 13px; color: var(--suave); margin-bottom: 3px }
+.flt select, .flt input { width: auto; min-width: 150px; max-width: 100% }
+.flt.busca { flex: 1 1 260px; max-width: 340px }
+.flt.busca input { width: 100% }
+.selo { display: inline-block; padding: 2px 10px; border-radius: 99px; font-size: 13px; font-weight: 500; white-space: nowrap; background: #E7ECF4; color: #3E5270 }
+.selo.verde { background: #E9F3CC; color: #45600C }
+.selo.azul { background: #D9E5F6; color: #1F457C }
+.selo.ambar { background: #FBEBC5; color: #6B4E0C }
+.selo.verm { background: #F8DCDA; color: #8A2A2A }
+.prod { display: inline-flex; align-items: center; gap: 7px; font-weight: 500; white-space: nowrap }
+.prod i { width: 11px; height: 11px; border-radius: 50%; flex: none }
+.placa { font-weight: 500; letter-spacing: .03em; white-space: nowrap }
+

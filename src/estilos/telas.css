@@ -1,0 +1,56 @@
+/* navios */
+.navios { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 20px }
+.navios .cnavio { background: #fff; border: 1px solid var(--linha); border-radius: var(--raio); padding: 20px }
+.cnavio { display: flex; flex-direction: column }
+.cnavio > header { display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; margin-bottom: 12px }
+.cnavio h3 { font-size: 19px }
+.cnavio h3 a { color: inherit; text-decoration: none }
+.cnavio h3 a:hover { text-decoration: underline }
+.cnavio header p { color: var(--suave); font-size: 14px }
+.navio { width: 100%; max-width: 640px; display: block; margin: 0 auto }
+.saldos { display: grid; gap: 10px; margin-top: 16px }
+.saldos li { display: grid; grid-template-columns: 96px minmax(40px, 1fr) auto; gap: 12px; align-items: center }
+.cnavio footer { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: auto; padding-top: 18px }
+
+/* estoque */
+.boxes { display: grid; grid-template-columns: repeat(auto-fill, minmax(155px, 1fr)); gap: 22px 20px }
+.boxes header, .boxes p { display: flex; justify-content: space-between; align-items: baseline; gap: 8px }
+.dbox { width: 100%; display: block; margin: 8px 0 }
+.boxes p b { font-size: 18px }
+.boxes p { flex-wrap: wrap; gap: 0 8px }
+.boxes p span { color: var(--suave); font-size: 14px }
+.bags { margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--linha) }
+.bags ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 10px; margin-top: 10px }
+.bags li { background: var(--claro); border-radius: 8px; padding: 10px 14px; display: grid }
+.bags li > b { font-size: 17px }
+.bags li > span:last-child { color: var(--suave); font-size: 14px }
+
+/* entrada e produção */
+.fila { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px }
+.fila article { border: 1px solid var(--linha); border-radius: 8px; padding: 14px; display: grid; gap: 8px }
+.fila header, .fila p:first-of-type { display: flex; justify-content: space-between; align-items: baseline; gap: 8px }
+.fila .placa { font-size: 17px }
+.ops { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 20px }
+.ops .bloco { display: flex; flex-direction: column }
+.ops .bloco > header { margin-bottom: 4px }
+.receita { display: grid; grid-template-columns: minmax(0, 1.4fr) 34px minmax(0, 1fr); gap: 14px; align-items: center; margin: 18px 0 }
+.receita li { display: grid; grid-template-columns: 1fr auto auto; gap: 12px; padding: 7px 0 }
+.receita li span:nth-child(2) { color: var(--suave); font-size: 14px }
+.seta { height: 2px; background: var(--azul); position: relative }
+.seta::after { content: ""; position: absolute; right: 0; top: -4px; width: 8px; height: 8px; border: solid var(--azul); border-width: 2px 2px 0 0; transform: rotate(45deg) }
+.saida { background: #F2F7E2; border-radius: 8px; padding: 14px; display: grid }
+.saida strong { font-size: 22px }
+.saida > span:last-child { font-size: 14px; color: var(--suave) }
+.ops footer { display: flex; justify-content: flex-end; gap: 10px; margin-top: auto }
+
+/* quadro de carregamento */
+.quadro { display: grid; grid-template-columns: repeat(4, minmax(240px, 1fr)); gap: 14px; overflow-x: auto; padding-bottom: 6px }
+.quadro > section { background: #E8EDF5; border-radius: var(--raio); padding: 12px; display: grid; gap: 10px; align-content: start }
+.quadro > section > header { padding: 2px 4px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 8px }
+.quadro > section > header span { font-size: 13px; color: var(--suave) }
+.quadro article { background: #fff; border-radius: 8px; padding: 13px; display: grid; gap: 7px }
+.quadro article header, .quadro article p:first-of-type { display: flex; justify-content: space-between; gap: 8px; align-items: baseline }
+.quadro article footer { display: flex; gap: 8px; flex-wrap: wrap }
+.quadro article footer .bt { flex: 1 1 auto; padding-inline: 10px; font-size: 14px }
+.quadro .nada { padding: 18px 6px; text-align: center; color: var(--suave); font-size: 14px }
+
