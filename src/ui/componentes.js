@@ -9,7 +9,7 @@ export const selo = (t, tom = "") => `<span class="selo ${tom}">${esc(t)}</span>
 export const botao = (t, acao, id = "", cls = "") => `<button type="button" class="bt ${cls}" data-acao="${acao}" data-id="${esc(id)}">${t}</button>`;
 export const corProd = id => { const c = achar("produtos", id)?.cor; return /^#[0-9a-f]{6}$/i.test(c) ? c : "#35619E"; };
 export const produto = (id, emb) => `<span class="prod"><i style="background:${corProd(id)}"></i>${esc(achar("produtos", id)?.sigla || "—")}${emb ? ` <small>${esc(emb)}</small>` : ""}</span>`;
-export const cabeca = (titulo, sub, acoes = "") => `<header class="cab"><div><h1>${titulo}</h1>${sub ? `<p>${sub}</p>` : ""}</div><div class="acoes">${acoes}</div></header>`;
+export const cabeca = (titulo, meta, acoes = "") => `<header class="cab"><div>${ui.trilha ? `<p class="trilha">${ui.trilha}</p>` : ""}<h1>${titulo}</h1>${meta ? `<p class="meta">${meta}</p>` : ""}</div><div class="acoes">${acoes}</div></header>`;
 export const vazio = (t, acao = "") => `<div class="vazio"><p>${t}</p>${acao}</div>`;
 export const opcoes = (lista, sel, primeiro) => (primeiro !== undefined ? `<option value="">${esc(primeiro)}</option>` : "") +
   lista.map(o => `<option value="${esc(o.id ?? o)}"${String(o.id ?? o) === String(sel) ? " selected" : ""}>${esc(o.nome || o)}</option>`).join("");

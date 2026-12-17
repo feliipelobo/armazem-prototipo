@@ -13,7 +13,7 @@ export function telaCarregamento() {
   const cartao = (x, k) => `<article><header><b>${esc(nomeDe("clientes", x.clienteId))}</b>${k !== "expedido" && x.data < h ? selo("Atrasada", "verm") : `<span class="nota">${quando(x, k)}</span>`}</header>
     <p>${produto(x.produtoId, x.emb)} <b>${toneladas(x.kg, x.kg % 1000 ? 1 : 0)}</b></p><p class="nota">${placa(x.veiculoId)} ${motorista(x.veiculoId)}<br>Destino: ${esc(x.cidade)}<br>Origem: ${esc(nomeBox(x.filialId, x.boxId))}, ${esc(achar("filiais", x.filialId)?.cidade)}</p>
     <footer>${k === "expedido" ? botao("Romaneio", "romaneio", x.id, "leve") : (k === "programado" ? botao("Cancelar", "cancelarCarga", x.id, "leve") : "") + botao(PROX[k], "avancar", x.id, k === "carregando" ? "forte" : "medio")}</footer></article>`;
-  return cabeca("Carregamento", "Cada carga avança de etapa até sair pesada e com nota.", botao("Novo carregamento", "novoCarregamento", "", "forte")) +
+  return cabeca("Carregamento", `${l.filter(x => x.status !== "expedido").length} cargas em aberto`, botao("Novo carregamento", "novoCarregamento", "", "forte")) +
     `<div class="flts">${busca("car", "Cliente, placa, cidade ou produto")}</div><div class="quadro">${Object.entries(ETAPAS).map(([k, t]) => {
       const c = l.filter(x => x.status === k && (k !== "expedido" || x.dataExp.slice(0, 10) === h)).sort((x, y) => x.data < y.data ? -1 : x.data > y.data ? 1 : x.num - y.num);
       return `<section><header><h2>${k === "expedido" ? "Expedido hoje" : t}</h2><span>${c.length} ${c.length === 1 ? "carga" : "cargas"}, ${toneladas(somaKg(c))}</span></header>${c.map(x => cartao(x, k)).join("") || '<p class="nada">Nenhuma carga nesta etapa.</p>'}</section>`;

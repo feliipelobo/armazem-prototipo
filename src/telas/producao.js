@@ -7,7 +7,7 @@ import { numero, percentual, toneladas } from "../util/formato.js";
 export function telaProducao() {
   const ab = db.producoes.filter(p => p.status !== "concluida" && daUnidade(p, ui.filial));
   const fim = db.producoes.filter(p => p.status === "concluida" && daUnidade(p, ui.filial)).sort((a, b) => a.dataFim < b.dataFim ? 1 : -1);
-  return cabeca("Produção", "Ensaque do granel em bags ou mistura de matérias-primas.", botao("Nova produção", "novaProducao", "", "forte")) +
+  return cabeca("Produção", "Ensaque e mistura", botao("Nova produção", "novaProducao", "", "forte")) +
     `<div class="ops">${ab.map(p => `<article class="bloco"><header><h2>OP ${esc(p.num)}: ${esc(p.tipo.toLowerCase())}</h2>${p.status === "andamento" ? selo("Em produção", "azul") : selo("Programada")}</header><p class="nota">${esc(nomeDe("filiais", p.filialId))}, ${dataHora(p.data)}</p>
       <div class="receita"><ul>${p.insumos.map(i => `<li>${produto(i.produtoId)}<span>${esc(nomeBox(p.filialId, i.boxId))}</span><b>${toneladas(i.kg, 1)}</b></li>`).join("")}</ul><div class="seta" aria-hidden="true"></div>
       <div class="saida">${produto(p.produtoId, p.emb)}<strong>${toneladas(p.kgPrev)}</strong><span>${p.emb === "Bag" ? numero(p.kgPrev / 1000) + " bags de 1 t" : esc(nomeBox(p.filialId, p.boxId))}</span></div></div>

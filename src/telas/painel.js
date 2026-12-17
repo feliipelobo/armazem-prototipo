@@ -3,9 +3,12 @@ import { ESTOQUE_MINIMO, ETAPAS, TOLERANCIA } from "../dominio/constantes.js";
 import { daUnidade, estoque, nomeDe, resumoNavio, saldoDI, somaKg } from "../dominio/consultas.js";
 import { cartaoNavio } from "./navios.js";
 import { TOM_ETAPA, botao, cabeca, esc, produto, selo, vazio } from "../ui/componentes.js";
+import { icone } from "../ui/icones.js";
 import { barrasEstoque, colunas, legenda } from "../ui/graficos.js";
 import { agora, dataBR, diaRelativo, hoje, mesNome, ultimosMeses } from "../util/datas.js";
 import { milhares, numero, percentual, toneladas } from "../util/formato.js";
+
+const ICONES = ["navio", "balanca", "estoque", "carregamento", "expedicao"];
 
 export function telaPainel() {
   const f = ui.filial, est = estoque(f), h = hoje(), mes = h.slice(0, 7);
@@ -32,8 +35,8 @@ export function telaPainel() {
   }).filter(x => x.kg > 0).sort((a, b) => b.kg - a.kg);
   const ordem = Object.keys(ETAPAS), deHoje = aberto.filter(c => c.data <= h).sort((a, b) => ordem.indexOf(b.status) - ordem.indexOf(a.status));
   const al = alertas(f, porProd);
-  return cabeca("Painel", `Situação em ${dataBR(h)} às ${agora().slice(11, 16)}`, botao("Novo carregamento", "novoCarregamento", "", "forte")) +
-    `<section class="faixa" aria-label="Fluxo da operação">${passos.map(([r, t, kg, s], i) => `<a href="#/${r}"><i style="--d:${10 + i * 3}px"></i><span>${t}</span><strong>${milhares(kg)}<small> t</small></strong><em>${s}</em></a>`).join("")}</section>
+  return cabeca("Painel", `Atualizado em ${dataBR(h)}, ${agora().slice(11, 16)}`, botao("Novo carregamento", "novoCarregamento", "", "forte")) +
+    `<section class="faixa" aria-label="Fluxo da operação">${passos.map(([r, t, kg, s], i) => `<a href="#/${r}">${icone(ICONES[i])}<span>${t}</span><strong>${milhares(kg)}<small> t</small></strong><em>${s}</em></a>`).join("")}</section>
     <div class="col2 a">
       <section class="bloco"><header><h2>Toneladas expedidas por mês</h2>${legenda()}</header>${colunas(meses)}</section>
       <section class="bloco"><header><h2>Estoque por produto</h2><a href="#/estoque">Ver boxes</a></header>${porProd.length ? barrasEstoque(porProd) : vazio("Sem estoque nesta unidade.")}</section>
@@ -41,8 +44,8 @@ export function telaPainel() {
     <div class="col2 b">
       <section class="bloco"><header><h2>Navio em descarga</h2><a href="#/navios">Ver navios</a></header>${emDesc.length ? cartaoNavio(emDesc[0].n, emDesc[0].r) : vazio("Nenhum navio em descarga agora.")}</section>
       <div class="pilha">
-        <section class="bloco"><header><h2>Precisa de atenção</h2></header>${al.length ? `<ul class="alertas">${al.map(a => `<li><a href="#/${a.r}">${selo(a.s, a.tom)}<span>${a.t}</span></a></li>`).join("")}</ul>` : vazio("Nada pendente.")}</section>
-        <section class="bloco"><header><h2>Carregamentos de hoje</h2><a href="#/carregamento">Ver agenda</a></header>${deHoje.length ? `<ul class="lista">${deHoje.map(c => `<li><div><b>${esc(nomeDe("clientes", c.clienteId))}</b><span>${produto(c.produtoId, c.emb)} ${toneladas(c.kg)}</span></div>${selo(ETAPAS[c.status], TOM_ETAPA[c.status])}</li>`).join("")}</ul>` : vazio("Nenhuma carga em aberto para hoje.")}</section>
+        <section class="bloco"><header><h2>Pendências</h2>${al.length ? `<span class="contador">${al.length}</span>` : ""}</header>${al.length ? `<ul class="alertas">${al.map(a => `<li><a href="#/${a.r}">${selo(a.s, a.tom)}<span>${a.t}</span></a></li>`).join("")}</ul>` : vazio("Nada pendente.")}</section>
+        <section class="bloco"><header><h2>Agenda de hoje</h2><a href="#/carregamento">Ver agenda</a></header>${deHoje.length ? `<ul class="lista">${deHoje.map(c => `<li><div><b>${esc(nomeDe("clientes", c.clienteId))}</b><span>${produto(c.produtoId, c.emb)} ${toneladas(c.kg)}</span></div>${selo(ETAPAS[c.status], TOM_ETAPA[c.status])}</li>`).join("")}</ul>` : vazio("Nenhuma carga em aberto para hoje.")}</section>
       </div>
     </div>`;
 }

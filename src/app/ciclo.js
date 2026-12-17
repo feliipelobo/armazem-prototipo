@@ -1,4 +1,5 @@
 /** Ciclo da tela: rota na URL, desenho e gravação. */
+import { GRUPO_DA_TELA } from "../config/navegacao.js";
 import { db, salvar, ui } from "../dados/estado.js";
 import { filiaisArmazem } from "../dominio/consultas.js";
 import { $, aviso } from "../ui/componentes.js";
@@ -41,6 +42,7 @@ export function desenhar() {
   if (!ui.perfil) { $("#entrada").innerHTML = telaPerfis(); return; }
 
   const rota = rotaAtual(), [tela, parametro] = rota.split("/"), foco = guardarFoco(), rolagem = $("#menu").scrollTop;
+  ui.trilha = GRUPO_DA_TELA[tela] || "";
   $("#texturas").innerHTML = texturas();
   $("#menu").innerHTML = menu(rota);
   $("#barra").innerHTML = barra();

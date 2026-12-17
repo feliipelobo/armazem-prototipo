@@ -23,15 +23,17 @@
 @media (max-width: 640px) {
   h1 { font-size: 25px }
   #barra { gap: 8px }
-  .unidade { flex: 1 }
-  .unidade span, .quem [data-acao=restaurar] { display: none }
+
+  .unidade span, .quem summary span, .global kbd { display: none }
+  .global { flex: 1 1 auto }
+  .unidade { flex: 0 1 140px }
   .unidade select { min-width: 0 }
   .bloco, .navios .cnavio { padding: 16px }
   .acoes, .acoes .bt { width: 100% }
   .faixa { grid-template-columns: minmax(0, 1fr); padding: 18px 18px 18px 14px; gap: 14px }
-  .faixa::before { left: 31px; right: auto; top: 36px; bottom: 40px; width: 2px; height: auto }
+  .faixa::before { left: 29px; right: auto; top: 30px; bottom: 30px; width: 1px; height: auto }
   .faixa a { grid-template-columns: 36px minmax(0, 1fr) auto; padding: 0; gap: 0 8px; align-items: center }
-  .faixa i { grid-row: 1 / 3; margin: 0; justify-content: center }
+  .faixa .ico { grid-row: 1 / 3; margin: 0 }
   .faixa strong { grid-column: 3; grid-row: 1 / 3 }
   .faixa em { grid-column: 2; grid-row: 2 }
   .trio { grid-template-columns: minmax(0, 1fr) }

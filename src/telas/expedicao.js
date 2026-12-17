@@ -12,7 +12,7 @@ export function listaExpedicao() {
 }
 export function telaExpedicao() {
   const l = listaExpedicao();
-  return cabeca("Expedição", "Tudo que já saiu do armazém, com nota e romaneio.", botao("Exportar planilha", "csvExp", "", "leve")) +
+  return cabeca("Expedição", "", botao("Exportar planilha", "csvExp", "", "leve")) +
     `<section class="bloco"><div class="flts"><label class="flt"><span>De</span><input type="date" id="f-expde" data-filtro="expde" value="${esc(expDe())}"></label><label class="flt"><span>Até</span><input type="date" id="f-expate" data-filtro="expate" value="${esc(expAte())}"></label>${selFiltro("expemb", "Embalagem", ["Granel", "Bag"], "Todas")}${busca("exp", "Cliente, nota, placa ou cidade")}</div>
     <p class="resumo"><b>${toneladas(somaKg(l), 1)}</b> em ${numero(l.length)} cargas: ${toneladas(somaKg(l.filter(c => c.emb === "Granel")), 1)} a granel e ${toneladas(somaKg(l.filter(c => c.emb === "Bag")), 1)} em bags</p>
     ${tabela("exp", [

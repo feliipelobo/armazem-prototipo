@@ -17,7 +17,7 @@ export function telaNavios() {
   const ord = { descarga: 0, esperado: 1 };
   const at = l.filter(a => a.r.status !== "concluido").sort((a, b) => ord[a.r.status] - ord[b.r.status] || (a.n.chegada < b.n.chegada ? -1 : 1));
   const fim = l.filter(a => a.r.status === "concluido").sort((a, b) => a.n.chegada < b.n.chegada ? 1 : -1);
-  return cabeca("Navios e descarga", "O saldo diminui a cada veículo que sai do porto.", botao("Novo navio", "novoCad", "navios", "leve") + botao("Registrar saída de veículo", "novaDescarga", "", "forte")) +
+  return cabeca("Navios e descarga", "", botao("Novo navio", "novoCad", "navios", "leve") + botao("Registrar saída de veículo", "novaDescarga", "", "forte")) +
     `<div class="navios">${at.map(a => cartaoNavio(a.n, a.r)).join("") || vazio("Nenhum navio ativo.")}</div>
     <section class="bloco"><header><h2>Navios concluídos</h2></header>${tabela("navfim", [
       { titulo: "Navio", celula: a => `<a href="#/navios/${esc(a.n.id)}">${esc(a.n.nome)}</a>` },

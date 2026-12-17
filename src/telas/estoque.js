@@ -2,7 +2,7 @@ import { db, filtro, ui } from "../dados/estado.js";
 import { daUnidade, estoque, filiaisArmazem, movimentos, nomeBox, nomeDe, somaKg } from "../dominio/consultas.js";
 import { botao, cabeca, esc, produto, selFiltro, selo, tabela } from "../ui/componentes.js";
 import { desenhoBox } from "../ui/desenhos.js";
-import { dataHora } from "../util/datas.js";
+import { agora, dataHora } from "../util/datas.js";
 import { numero, percentual, quilos, toneladas } from "../util/formato.js";
 
 export function movimentosFiltrados() {
@@ -15,7 +15,7 @@ export function telaEstoque() {
     const l = est.filter(x => x.filialId === f.id && x.boxId === b.id && x.kg > 0), kg = somaKg(l);
     return `<article><header><h3>${esc(b.nome)}</h3>${l[0] ? produto(l[0].produtoId) : '<span class="nota">Livre</span>'}</header>${desenhoBox(l[0]?.produtoId, kg / b.cap)}<p><b>${toneladas(kg)}</b><span>${numero(percentual(kg, b.cap))}% de ${toneladas(b.cap)}</span></p></article>`;
   };
-  return cabeca("Estoque", "Calculado a partir de cada entrada, produção e expedição.", botao("Ajustar inventário", "novoAjuste", "", "leve") + botao("Nova produção", "novaProducao", "", "forte")) +
+  return cabeca("Estoque", `Posição em ${dataHora(agora())}`, botao("Ajustar inventário", "novoAjuste", "", "leve") + botao("Nova produção", "novaProducao", "", "forte")) +
     `<dl class="trio"><div><dt>Contabilizado</dt><dd>${toneladas(s("kg"), 1)}</dd></div><div><dt>Reservado</dt><dd>${toneladas(s("reservado"), 1)}</dd></div><div><dt>Disponível para venda</dt><dd>${toneladas(s("disp"), 1)}</dd></div></dl>` +
     filiaisArmazem().filter(f => !ui.filial || f.id === ui.filial).map(f => `<section class="bloco"><header><h2>${esc(f.nome)}</h2><span class="nota">${toneladas(somaKg(est.filter(x => x.filialId === f.id)), 1)} em estoque</span></header>
       <div class="boxes">${f.boxes.map(b => box(f, b)).join("")}</div>${bags(f, est)}</section>`).join("") +

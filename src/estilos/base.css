@@ -2,7 +2,7 @@
 :root {
   color-scheme: light;
   --noite: #182C48; --azul: #2D5286; --azul2: #25446F; --verde: #A4CB3A;
-  --fundo: #F3F5F9; --tinta: #16263D; --suave: #56677F; --linha: #DBE2EC; --claro: #F3F6FB; --raio: 10px;
+  --fundo: #F3F5F9; --tinta: #16263D; --suave: #56677F; --linha: #DBE2EC; --claro: #F3F6FB; --raio: 6px;
 }
 * { box-sizing: border-box; min-width: 0 }
 [hidden] { display: none !important }
@@ -20,15 +20,15 @@ small { font-size: .87em; font-weight: 400; color: var(--suave) }
 .nota { color: var(--suave); font-size: 14px }
 
 /* controles */
-.bt { display: inline-flex; align-items: center; justify-content: center; min-height: 40px; padding: 8px 18px; border-radius: 99px; border: 1px solid transparent; font-weight: 500; cursor: pointer; text-decoration: none; white-space: nowrap; background: none }
-.bt.forte { background: var(--verde); color: var(--noite) }
-.bt.forte:hover { background: #B4D84F }
-.bt.medio { background: var(--azul); color: #fff }
-.bt.medio:hover { background: var(--azul2) }
+.bt { display: inline-flex; align-items: center; justify-content: center; min-height: 38px; padding: 7px 16px; border-radius: var(--raio); border: 1px solid transparent; font-weight: 500; cursor: pointer; text-decoration: none; white-space: nowrap; background: none }
+.bt.forte { background: var(--azul); color: #fff }
+.bt.forte:hover { background: var(--azul2) }
+.bt.medio { background: #E3EBF6; color: var(--azul2) }
+.bt.medio:hover { background: #D3E0F1 }
 .bt.leve { border-color: #C6D1E0; color: var(--azul); background: #fff }
 .bt.leve:hover { background: #EEF3FA }
 .bt.mini { min-height: 32px; padding: 3px 13px; font-size: 14px }
-input, select { height: 42px; width: 100%; border: 1px solid #C6D1E0; border-radius: 8px; background: #fff; padding: 0 12px }
+input, select { height: 40px; width: 100%; border: 1px solid #C6D1E0; border-radius: var(--raio); background: #fff; padding: 0 12px }
 input[type=color] { padding: 4px }
 input:hover, select:hover { border-color: #8DA3C1 }
 .flts { display: flex; gap: 12px; flex-wrap: wrap; align-items: flex-end }
@@ -36,7 +36,7 @@ input:hover, select:hover { border-color: #8DA3C1 }
 .flt select, .flt input { width: auto; min-width: 150px; max-width: 100% }
 .flt.busca { flex: 1 1 260px; max-width: 340px }
 .flt.busca input { width: 100% }
-.selo { display: inline-block; padding: 2px 10px; border-radius: 99px; font-size: 13px; font-weight: 500; white-space: nowrap; background: #E7ECF4; color: #3E5270 }
+.selo { display: inline-block; padding: 1px 8px; border-radius: 4px; font-size: 12.5px; font-weight: 500; white-space: nowrap; background: #E7ECF4; color: #3E5270 }
 .selo.verde { background: #E9F3CC; color: #45600C }
 .selo.azul { background: #D9E5F6; color: #1F457C }
 .selo.ambar { background: #FBEBC5; color: #6B4E0C }
@@ -45,3 +45,5 @@ input:hover, select:hover { border-color: #8DA3C1 }
 .prod i { width: 11px; height: 11px; border-radius: 50%; flex: none }
 .placa { font-weight: 500; letter-spacing: .03em; white-space: nowrap }
 
+.ico { width: 18px; height: 18px; flex: none }
+kbd { font: 500 11.5px/1 Ubuntu, system-ui, sans-serif; color: var(--suave); border: 1px solid var(--linha); border-bottom-width: 2px; border-radius: 4px; padding: 3px 5px; background: #fff }
