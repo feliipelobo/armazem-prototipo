@@ -24,6 +24,9 @@
   h1 { font-size: 25px }
   #barra { gap: 8px }
   .unidade span, .quem summary span { display: none }
+  /* área de toque de 44 px nos links de texto */
+  .bloco > header a, .volta, .cnavio h3 a { display: inline-block; padding-block: 11px; margin-block: -11px }
+  .alertas a { min-height: 44px }
   .unidade { flex: 1 }
   .unidade select { min-width: 0 }
   .bloco, .navios .cnavio { padding: 16px }
@@ -56,6 +59,7 @@
   .tab td, .tab td.cq { display: flex; justify-content: space-between; align-items: center; gap: 16px; border: 0; padding: 3px 0; text-align: right }
   .tab td:first-child { padding-left: 0 }
   .tab td::before { content: attr(data-l); color: var(--suave); font-size: 14px; font-weight: 400; text-align: left; flex: none }
+  .tab td b { white-space: normal; min-width: 0 }
   .mini-b .trilho { flex: 1; margin: 0 }
   .calor { padding: 2px 10px }
 }
